@@ -1,0 +1,49 @@
+import { BaseSchema } from '@adonisjs/lucid/schema'
+import { DateTime } from 'luxon'
+
+export default class extends BaseSchema {
+  protected tableName = 'object_types'
+
+  async up() {
+    this.schema.createTable(this.tableName, (table) => {
+      table.increments('id')
+      table.integer('created_user_id', 11).notNullable()
+      table.integer('updated_user_id', 11).notNullable()
+      table.string('name', 50).notNullable()
+      table.string('short_name', 25).notNullable()
+      table.string('slug', 110).nullable()
+      table.timestamp('created_at')
+      table.timestamp('updated_at')
+    })
+
+    this.defer(async (db) => {
+      await db.table(this.tableName).multiInsert([
+        {
+          created_user_id: 1,
+          updated_user_id: 1,
+          name: 'Подстанция',
+          short_name: 'ПС',
+          created_at: DateTime.now().toFormat('yyyy-MM-dd HH:mm:ss'),
+        },
+        {
+          created_user_id: 1,
+          updated_user_id: 1,
+          name: 'Узел связи',
+          short_name: 'УС',
+          created_at: DateTime.now().toFormat('yyyy-MM-dd HH:mm:ss'),
+        },
+        {
+          created_user_id: 1,
+          updated_user_id: 1,
+          name: 'Трансформаторная подстанция',
+          short_name: 'ТП',
+          created_at: DateTime.now().toFormat('yyyy-MM-dd HH:mm:ss'),
+        },
+      ])
+    })
+  }
+
+  async down() {
+    this.schema.dropTable(this.tableName)
+  }
+}

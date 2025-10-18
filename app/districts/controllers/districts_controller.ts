@@ -1,5 +1,6 @@
 import DistrictDto from '#districts/dtos/district'
 import DistrictListDto from '#districts/dtos/district_list'
+import District from '#districts/models/district'
 import { DistrictService } from '#districts/services/district_service'
 import { createDistrictValidator } from '#districts/validators/district_create'
 import { updateDistrictValidator } from '#districts/validators/district_update'
@@ -10,9 +11,12 @@ import { urlParamIdValidator } from '#shared/validators/params'
 import { queryParamsValidator } from '#shared/validators/query_params'
 import { Delete, Get, Group, Patch, Post } from '@adonisjs-community/girouette'
 import type { HttpContext } from '@adonisjs/core/http'
+import { ApiOperation, ApiResponse } from '@foadonis/openapi/decorators'
 
 @Group({ name: 'districts', prefix: `${apiV1}/districts` })
 export default class DistrictsController {
+  @ApiOperation({ summary: 'Список районов.' })
+  @ApiResponse({ type: [District] })
   @Get('/')
   async index({ request, response }: HttpContext) {
     const filters = request.qs() as IQueryParams

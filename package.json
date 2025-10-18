@@ -65,6 +65,7 @@
     "@adonisjs/cors": "^2.2.1",
     "@adonisjs/lucid": "^21.6.1",
     "@adonisjs/lucid-slugify": "^3.0.0",
+    "@foadonis/openapi": "^0.4.1",
     "@vinejs/vine": "^3.0.1",
     "luxon": "^3.7.1",
     "pg": "^8.16.3",
